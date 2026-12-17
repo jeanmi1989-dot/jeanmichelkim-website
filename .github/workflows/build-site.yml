@@ -1,0 +1,87 @@
+# Rebuilds the static HTML (fr / ja / en) and sitemap.xml with tools/build.mjs.
+#
+# - Runs when data, scripts or page templates change on main, once a day
+#   (so finished concerts move to "past" without manual work), or by hand.
+# - Commits only if the build changed something. Pushes made with GITHUB_TOKEN
+#   do not start new workflow runs, so this cannot loop.
+# - If the build or the checks fail, nothing is committed and the live site
+#   stays as it is (GitHub sends a failure e-mail).
+# - The site keeps being published by GitHub Pages from the main branch;
+#   after committing, this workflow asks Pages to rebuild.
+
+name: Build site
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "js/**"
+      - "tools/**"
+      - "*.html"
+      - ".github/workflows/build-site.yml"
+  schedule:
+    - cron: "15 2 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pages: write
+
+concurrency:
+  group: build-site
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: Build pages
+        env:
+          TZ: Europe/Paris
+        run: node tools/build.mjs
+
+      - name: Check output
+        run: |
+          set -e
+          for f in *.html ja/*.html en/*.html; do
+            [ "$f" = "survey.html" ] && continue
+            grep -q '<!-- SEO:END -->' "$f" || { echo "missing SEO block: $f"; exit 1; }
+            if grep -q '<title>…</title>' "$f"; then echo "empty title: $f"; exit 1; fi
+          done
+          node -e '
+            const fs = require("fs");
+            for (const dir of ["", "ja/", "en/"]) for (const f of fs.readdirSync(dir || ".").filter((n) => n.endsWith(".html") && n !== "survey.html")) {
+              const m = fs.readFileSync(dir + f, "utf8").match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/);
+              if (!m) throw new Error("no JSON-LD in " + dir + f);
+              JSON.parse(m[1]);
+            }
+            console.log("JSON-LD ok");'
+          grep -q '<urlset' sitemap.xml
+
+      - name: Commit changes
+        id: commit
+        run: |
+          if [ -z "$(git status --porcelain -- ':(glob)*.html' ja en sitemap.xml)" ]; then
+            echo "No changes."
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -- ':(glob)*.html' ja en sitemap.xml
+          git commit -m "Rebuild static pages (automatic)"
+          git push
+          echo "changed=true" >> "$GITHUB_OUTPUT"
+
+      - name: Ask GitHub Pages to publish
+        if: steps.commit.outputs.changed == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh api -X POST "repos/${{ github.repository }}/pages/builds" || echo "Pages build request failed; it will be published on the next push."

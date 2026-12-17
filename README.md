@@ -136,3 +136,19 @@ Higgsfieldを使った素材制作のガイドを `HIGGSFIELD_GUIDE.md` にま�
 - `beethoven.html` — ベートーヴェン全32ソナタ企画ページ（確定した事実のみ）。
   `schedule.js` で `series: "beethoven32"` を付けた公演が自動で一覧に出ます。
   他都市での公演が決まったら、同じ series を付けて追加するだけで載ります。
+
+### 自動ビルド（GitHub Actions）
+
+`.github/workflows/build-site.yml` が、次のときに自動で build を実行します。
+
+- `js/`・`tools/`・ルートの `*.html` を変更して main に push したとき
+- 毎日 1 回（パリ時間の早朝）… 終了した公演が自動的に「過去の公演」へ移ります
+- GitHub の「Actions」タブから手動で実行したとき
+
+結果に変更があったときだけ自動コミットし、GitHub Pages に公開を依頼します。
+build や検証が失敗した場合は何も公開されず、GitHub から失敗通知メールが届きます。
+**自動コミットが入るため、手元で編集を始める前に必ず `git pull` してください。**
+
+### 元に戻す方法
+
+2026年12月の更新前の状態には `before-seo-2026-12` というタグを付けてあります。
