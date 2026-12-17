@@ -36,17 +36,16 @@ function renderHeader() {
       <div class="nav-right">
         ${youtubeHtml}
         <div class="lang-switch">
-          <button data-lang="fr">FR</button>
-          <button data-lang="ja">JA</button>
-          <button data-lang="en">EN</button>
+          ${I18N.SUPPORTED.map((l) => `<a href="${I18N.urlFor(l)}" data-lang="${l}" hreflang="${l}" lang="${l}">${l.toUpperCase()}</a>`).join("")}
         </div>
         <button class="nav-burger" id="nav-burger" aria-label="Menu">&#9776;</button>
       </div>
     </div>
   `;
 
-  el.querySelectorAll(".lang-switch button").forEach((btn) => {
-    btn.addEventListener("click", () => I18N.setLang(btn.dataset.lang));
+  /* リンク先へ移動する前に、選んだ言語を記憶する */
+  el.querySelectorAll(".lang-switch [data-lang]").forEach((a) => {
+    a.addEventListener("click", () => I18N.rememberLang(a.dataset.lang));
   });
 
   const burger = document.getElementById("nav-burger");

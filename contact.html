@@ -1,13 +1,17 @@
 <!DOCTYPE html>
-<html lang="fr">
+<html lang="fr" data-site-lang="fr">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<script>(function(){var d=document.documentElement;d.classList.add("js");try{var q=new URLSearchParams(location.search).get("lang"),s=localStorage.getItem("pianist_site_lang"),n=(navigator.language||"").toLowerCase(),l=q||s||(n.indexOf("fr")===0?"fr":n.indexOf("ja")===0?"ja":"en");if(l!=="fr")d.classList.add("i18n-pending");}catch(e){}})();</script>
+<script>(function(){var d=document.documentElement;d.classList.add("js");try{var L=d.getAttribute("data-site-lang")||"fr",S=["fr","ja","en"],K="pianist_site_lang",q=new URLSearchParams(location.search).get("lang");if(S.indexOf(q)>=0)localStorage.setItem(K,q);var p=S.indexOf(q)>=0?q:localStorage.getItem(K);if(S.indexOf(p)>=0&&p!==L){var f=location.pathname.split("/").pop();if(f==="index.html")f="";location.replace(((L==="fr"?"":"../")+(p==="fr"?"":p+"/")+f||"./")+location.hash);}}catch(e){}})();</script>
 <!-- SEO:BEGIN — tools/build.mjs が自動生成。直接編集しないでください（文言は js/data/content.js の seo） -->
 <title>Contact — Jean-Michel Kim, pianiste</title>
 <meta name="description" content="Contacter le pianiste Jean-Michel Kim pour une invitation, un concert, une interview ou toute demande professionnelle.">
 <link rel="canonical" href="https://jeanmichelkim.com/contact.html">
+<link rel="alternate" hreflang="fr" href="https://jeanmichelkim.com/contact.html">
+<link rel="alternate" hreflang="ja" href="https://jeanmichelkim.com/ja/contact.html">
+<link rel="alternate" hreflang="en" href="https://jeanmichelkim.com/en/contact.html">
+<link rel="alternate" hreflang="x-default" href="https://jeanmichelkim.com/contact.html">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Jean-Michel Kim">
 <meta property="og:title" content="Contact — Jean-Michel Kim, pianiste">
@@ -29,11 +33,10 @@
    "alternateName": [
     "Jean Michel Kim",
     "ジャン・ミッシェル キム",
-    "ジャン＝ミシェル・キム",
-    "ジャンミッシェル・キム"
+    "ジャンミッシェル・キム",
+    "ジャン＝ミッシェル・キム",
+    "ジャン＝ミシェル・キム"
    ],
-   "jobTitle": "Pianiste",
-   "description": "Pianiste classique né à Tokyo et établi en France.",
    "url": "https://jeanmichelkim.com/",
    "image": "https://jeanmichelkim.com/images/portrait-home.jpg",
    "birthPlace": {
@@ -56,6 +59,8 @@
     "Prix piano, Concours d'interprétation de la Mélodie française de Toulouse (2017)",
     "Prix Pro Musicis (2019)"
    ],
+   "jobTitle": "Pianiste",
+   "description": "Pianiste classique né à Tokyo et établi en France.",
    "sameAs": [
     "https://www.youtube.com/@jeanmi1989"
    ]
@@ -89,9 +94,7 @@
       <div class="nav-right">
         <a class="nav-youtube" href="https://www.youtube.com/@jeanmi1989" target="_blank" rel="noopener">YouTube</a>
         <div class="lang-switch">
-          <button data-lang="fr">FR</button>
-          <button data-lang="ja">JA</button>
-          <button data-lang="en">EN</button>
+          <a href="contact.html" data-lang="fr" hreflang="fr" lang="fr">FR</a><a href="ja/contact.html" data-lang="ja" hreflang="ja" lang="ja">JA</a><a href="en/contact.html" data-lang="en" hreflang="en" lang="en">EN</a>
         </div>
         <button class="nav-burger" id="nav-burger" aria-label="Menu">&#9776;</button>
       </div>

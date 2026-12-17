@@ -1,30 +1,45 @@
 /* ============================================================
-   i18n.js — 多言語切り替えエンジン（fr / ja / en）
+   i18n.js — 多言語の仕組み（fr / ja / en）
    触らなくても動作します。文言を変えたいだけなら
    js/data/content.js を編集してください。
+
+   言語ごとにURLが分かれています：
+     /            … フランス語（既定）
+     /ja/         … 日本語
+     /en/         … 英語
+   各ページの言語は <html data-site-lang="…"> で決まります
+   （tools/build.mjs が自動で書き込みます）。
+   言語ボタンは、同じページの別言語版へのリンクです。
    ============================================================ */
 
 const I18N = (() => {
   const STORAGE_KEY = "pianist_site_lang";
   const SUPPORTED = ["fr", "ja", "en"];
   const LOCALE_MAP = { fr: "fr-FR", ja: "ja-JP", en: "en-GB" };
+  const DIR = { fr: "", ja: "ja/", en: "en/" };
 
-  function detectDefault() {
-    /* ?lang=ja のようにURLで言語を指定できる（共有リンク用） */
-    const param = new URLSearchParams(window.location.search).get("lang");
-    if (param && SUPPORTED.includes(param)) {
-      try { localStorage.setItem(STORAGE_KEY, param); } catch (e) {}
-      return param;
-    }
-    const saved = localStorage.getItem(STORAGE_KEY);
-    if (saved && SUPPORTED.includes(saved)) return saved;
-    const nav = (navigator.language || "en").toLowerCase();
-    if (nav.startsWith("fr")) return "fr";
-    if (nav.startsWith("ja")) return "ja";
-    return "en";
+  const currentLang = (() => {
+    const l = document.documentElement.getAttribute("data-site-lang");
+    return SUPPORTED.includes(l) ? l : "fr";
+  })();
+
+  /* サイトのルート（画像・CSSの置き場所）への相対パス */
+  const rootPrefix = currentLang === "fr" ? "" : "../";
+
+  function currentFile() {
+    const f = (window.location.pathname || "").split("/").pop();
+    return !f || f === "index.html" ? "" : f;
   }
 
-  let currentLang = detectDefault();
+  /* 今見ているページの、指定言語版へのURL（相対） */
+  function urlFor(lang) {
+    return (rootPrefix + DIR[lang] + currentFile()) || "./";
+  }
+
+  /* images/… などサイト共通ファイルへのパス */
+  function asset(src) {
+    return /^(https?:)?\/\//.test(src) ? src : rootPrefix + src;
+  }
 
   function resolve(path, root) {
     return path.split(".").reduce((node, key) => (node ? node[key] : undefined), root);
@@ -36,13 +51,14 @@ const I18N = (() => {
     return val !== undefined ? val : path;
   }
 
+  function rememberLang(lang) {
+    try { localStorage.setItem(STORAGE_KEY, lang); } catch (e) {}
+  }
+
   function setLang(lang) {
     if (!SUPPORTED.includes(lang)) return;
-    currentLang = lang;
-    localStorage.setItem(STORAGE_KEY, lang);
-    document.documentElement.lang = lang;
-    apply();
-    window.dispatchEvent(new CustomEvent("langchange", { detail: { lang } }));
+    rememberLang(lang);
+    if (lang !== currentLang) window.location.href = urlFor(lang);
   }
 
   function apply() {
@@ -64,11 +80,11 @@ const I18N = (() => {
       });
     });
 
-    document.querySelectorAll(".lang-switch button").forEach((btn) => {
+    document.querySelectorAll(".lang-switch [data-lang]").forEach((btn) => {
       btn.classList.toggle("is-active", btn.dataset.lang === currentLang);
     });
 
-    /* 検索結果用タイトル・説明文（content.js の seo）を表示言語に合わせる */
+    /* 検索結果用タイトル・説明文（content.js の seo） */
     const page = document.body.dataset.page;
     const seo = page && CONTENT.ui[currentLang].seo && CONTENT.ui[currentLang].seo[page];
     const titleKey = document.body.dataset.titleKey;
@@ -82,6 +98,18 @@ const I18N = (() => {
   }
 
   function lang() { return currentLang; }
+
+  /* ブラウザの言語（初めての訪問者への案内表示用） */
+  function browserLang() {
+    const nav = (navigator.language || "").toLowerCase();
+    if (nav.startsWith("fr")) return "fr";
+    if (nav.startsWith("ja")) return "ja";
+    return "en";
+  }
+
+  function savedLang() {
+    try { return localStorage.getItem(STORAGE_KEY); } catch (e) { return null; }
+  }
 
   function formatDate(dateStr) {
     const d = new Date(dateStr + "T00:00:00");
@@ -98,5 +126,5 @@ const I18N = (() => {
     return new Intl.DateTimeFormat(LOCALE_MAP[currentLang], { month: "short" }).format(d).replace(".", "");
   }
 
-  return { setLang, apply, lang, get, formatDate, formatDay, formatMonth, SUPPORTED };
+  return { setLang, rememberLang, apply, lang, get, urlFor, asset, browserLang, savedLang, formatDate, formatDay, formatMonth, SUPPORTED };
 })();

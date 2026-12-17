@@ -42,6 +42,25 @@ function setupLightboxControls() {
   });
 }
 
+/* 初めての訪問者で、ブラウザの言語とページの言語が違う場合に、
+   その言語のページへの小さな案内を出す（自動では移動しない） */
+function setupLanguageHint() {
+  const target = I18N.browserLang();
+  if (I18N.savedLang() || target === I18N.lang()) return;
+  try { if (sessionStorage.getItem("lang_hint_closed")) return; } catch (e) {}
+  const bar = document.createElement("div");
+  bar.className = "lang-hint";
+  bar.lang = target;
+  bar.innerHTML = `<a href="${I18N.urlFor(target)}" hreflang="${target}">${I18N.get("common.langHint", target)}</a>
+    <button type="button" aria-label="×">&times;</button>`;
+  bar.querySelector("a").addEventListener("click", () => I18N.rememberLang(target));
+  bar.querySelector("button").addEventListener("click", () => {
+    bar.remove();
+    try { sessionStorage.setItem("lang_hint_closed", "1"); } catch (e) {}
+  });
+  document.body.appendChild(bar);
+}
+
 document.addEventListener("DOMContentLoaded", () => {
   renderHeader();
   renderFooter();
@@ -50,6 +69,5 @@ document.addEventListener("DOMContentLoaded", () => {
   setupHeaderScrollState();
   setupLightboxControls();
   initScrollReveal();
-  document.documentElement.classList.remove("i18n-pending");
-  window.addEventListener("langchange", renderPage);
+  setupLanguageHint();
 });

@@ -6,6 +6,7 @@
 
 /* 画像が見つからない場合、優雅な代替表示にする */
 function imgOrFallback(src, altText, extraClass) {
+  src = I18N.asset(src);
   return `<img src="${src}" alt="${altText}" class="${extraClass || ""}"
     onerror="this.replaceWith(Object.assign(document.createElement('div'),{className:'img-missing ${extraClass || ""}',innerText:'${altText.replace(/'/g, "\\'")}'}))">`;
 }
@@ -247,7 +248,7 @@ function openLightbox(index) {
   const lang = I18N.lang();
   const box = document.getElementById("lightbox");
   const img = document.getElementById("lightbox-img");
-  img.src = GALLERY[index].src;
+  img.src = I18N.asset(GALLERY[index].src);
   img.alt = GALLERY[index].alt[lang];
   box.classList.add("is-open");
 }

@@ -5,8 +5,10 @@
 
    js/data/*.js を編集したあとに実行してください。
    ブラウザで使っている描画コード（js/render.js など）をそのまま使い、
-   既定言語（フランス語）の本文・タイトル・説明文・構造化データ（JSON-LD）を
-   各HTMLに書き込みます。あわせて sitemap.xml も更新します。
+   本文・タイトル・説明文・hreflang・構造化データ（JSON-LD）を書き込みます。
+     ・ルートの *.html … フランス語（編集の元になるテンプレートを兼ねる）
+     ・ja/*.html, en/*.html … 日本語・英語（毎回ルートから自動生成。直接編集しない）
+   あわせて sitemap.xml も更新します。
 
    ・訪問者のブラウザでは、これまで通りJavaScriptが言語に合わせて
      表示を差し替えます（見た目・機能は変わりません）。
@@ -21,7 +23,9 @@ import { fileURLToPath } from "node:url";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const SITE = "https://jeanmichelkim.com/";
-const LANG = "fr";
+const LANGS = ["fr", "ja", "en"];
+const DIR = { fr: "", ja: "ja/", en: "en/" };
+const OG_LOCALE = { fr: "fr_FR", ja: "ja_JP", en: "en_GB" };
 
 const PAGES = [
   { file: "index.html", page: "home", url: "" },
@@ -45,9 +49,7 @@ const PERSON = {
   "@type": "Person",
   "@id": SITE + "#person",
   name: "Jean-Michel Kim",
-  alternateName: ["Jean Michel Kim", "ジャン・ミッシェル キム", "ジャン＝ミシェル・キム", "ジャンミッシェル・キム"],
-  jobTitle: "Pianiste",
-  description: "Pianiste classique né à Tokyo et établi en France.",
+  alternateName: ["Jean Michel Kim", "ジャン・ミッシェル キム", "ジャンミッシェル・キム", "ジャン＝ミッシェル・キム", "ジャン＝ミシェル・キム"],
   url: SITE,
   image: SITE + "images/portrait-home.jpg",
   birthPlace: { "@type": "Place", name: "Tokyo, Japon" },
@@ -69,7 +71,13 @@ const esc = (s) => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replac
 const reEsc = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
 
 /* ---------- ブラウザ用スクリプトを最小限の擬似DOMで実行 ---------- */
-function runPage(page, html) {
+const PERSON_TEXT = {
+  fr: { jobTitle: "Pianiste", description: "Pianiste classique né à Tokyo et établi en France." },
+  ja: { jobTitle: "ピアニスト", description: "東京生まれ、フランスを拠点に活動するクラシックのピアニスト。" },
+  en: { jobTitle: "Pianist", description: "Classical pianist born in Tokyo and based in France." }
+};
+
+function runPage(page, html, lang, file) {
   const els = {};
   const known = (id) => html.includes(`id="${id}"`) ||
     Object.values(els).some((e) => typeof e.innerHTML === "string" && e.innerHTML.includes(`id="${id}"`));
@@ -80,7 +88,7 @@ function runPage(page, html) {
   });
   const document = {
     body: { dataset: { page } },
-    documentElement: { lang: LANG, classList: { add() {}, remove() {} } },
+    documentElement: { lang, getAttribute: (n) => (n === "data-site-lang" ? lang : null), classList: { add() {}, remove() {} } },
     getElementById: (id) => (known(id) ? (els[id] ||= makeEl(id)) : null),
     querySelector: () => null,
     querySelectorAll: () => [],
@@ -88,16 +96,16 @@ function runPage(page, html) {
   };
   const ctx = vm.createContext({
     document,
-    window: { location: { search: "" }, addEventListener() {}, dispatchEvent() {} },
-    localStorage: { getItem: () => LANG, setItem() {} },
-    navigator: { language: LANG },
+    window: { location: { search: "", pathname: "/" + DIR[lang] + file, hash: "" }, addEventListener() {}, dispatchEvent() {} },
+    localStorage: { getItem: () => null, setItem() {} },
+    navigator: { language: lang },
     IntersectionObserver: class { observe() {} },
     CustomEvent: class {},
     URLSearchParams, Intl, Date, console
   });
   for (const f of SCRIPTS) vm.runInContext(read(f), ctx, { filename: f });
   vm.runInContext("renderHeader(); renderFooter(); renderPage();", ctx);
-  const data = vm.runInContext("({ CONTENT, SCHEDULE, DISCOGRAPHY, get: (k) => I18N.get(k, 'fr'), isFuture })", ctx);
+  const data = vm.runInContext("({ CONTENT, SCHEDULE, DISCOGRAPHY, get: (k) => I18N.get(k), isFuture })", ctx);
   return { els, data };
 }
 
@@ -149,36 +157,36 @@ function tzOffset(date, time, country) {
   return `${h[0]}${String(Math.abs(parseInt(h, 10))).padStart(2, "0")}:${mm || "00"}`;
 }
 
-function eventLd(item) {
+function eventLd(item, lang) {
   const country = item.address ? item.address.country : undefined;
   const ev = {
     "@type": "MusicEvent",
-    name: item.title ? item.title.fr : `Jean-Michel Kim — ${item.venue.fr}`,
+    name: item.title ? item.title[lang] : `Jean-Michel Kim — ${item.venue[lang]}`,
     startDate: item.time ? `${item.date}T${item.time}:00${tzOffset(item.date, item.time, country)}` : item.date,
     eventStatus: "https://schema.org/EventScheduled",
     eventAttendanceMode: "https://schema.org/OfflineEventAttendanceMode",
     location: {
       "@type": "Place",
-      name: item.venue.fr,
+      name: item.venue[lang],
       address: item.address
         ? { "@type": "PostalAddress", streetAddress: item.address.street, postalCode: item.address.postalCode, addressLocality: item.address.locality, addressCountry: item.address.country }
-        : item.city.fr
+        : item.city[lang]
     },
     performer: { "@id": PERSON["@id"] },
-    description: item.program.fr,
+    description: item.program[lang],
     image: SITE + "images/portrait-home.jpg",
-    url: SITE + (item.series === "beethoven32" ? "beethoven.html" : "schedule.html")
+    url: SITE + DIR[lang] + (item.series === "beethoven32" ? "beethoven.html" : "schedule.html")
   };
   if (item.organizer) ev.organizer = { "@type": "Organization", name: item.organizer.name, url: item.organizer.url };
   if (item.works) ev.workPerformed = item.works.map((w) => ({ "@type": "MusicComposition", name: w.title, composer: { "@type": "Person", name: w.composer } }));
   return ev;
 }
 
-function albumLd(d) {
+function albumLd(d, lang) {
   const [labelName, catalog] = d.label.split(" — ");
   return {
     "@type": "MusicAlbum",
-    name: d.title.fr,
+    name: d.title[lang],
     byArtist: (d.performers || ["Jean-Michel Kim"]).map((n) => (n === "Jean-Michel Kim" ? { "@id": PERSON["@id"] } : { "@type": "Person", name: n })),
     datePublished: d.year,
     image: SITE + d.cover,
@@ -186,57 +194,77 @@ function albumLd(d) {
   };
 }
 
-function jsonLd(page, data) {
-  const person = { ...PERSON, sameAs: [data.CONTENT.contactDetails.youtube.url] };
+function jsonLd(page, data, lang) {
+  const person = { ...PERSON, ...PERSON_TEXT[lang], sameAs: [data.CONTENT.contactDetails.youtube.url] };
   const graph = [
     person,
     { "@type": "WebSite", "@id": SITE + "#website", url: SITE, name: "Jean-Michel Kim", inLanguage: ["fr", "ja", "en"], publisher: { "@id": PERSON["@id"] } }
   ];
   const upcoming = data.SCHEDULE.filter((s) => data.isFuture(s.date)).sort((a, b) => a.date.localeCompare(b.date));
-  if (page === "home" || page === "schedule") graph.push(...upcoming.map(eventLd));
-  if (page === "beethoven") graph.push(...upcoming.filter((s) => s.series === "beethoven32").map(eventLd));
-  if (page === "discography") graph.push(...data.DISCOGRAPHY.map(albumLd));
+  const ev = (s) => eventLd(s, lang);
+  if (page === "home" || page === "schedule") graph.push(...upcoming.map(ev));
+  if (page === "beethoven") graph.push(...upcoming.filter((s) => s.series === "beethoven32").map(ev));
+  if (page === "discography") graph.push(...data.DISCOGRAPHY.map((d) => albumLd(d, lang)));
   return JSON.stringify({ "@context": "https://schema.org", "@graph": graph }, null, 1).replace(/</g, "\\u003c");
 }
 
-function seoBlock(p, data) {
-  const seo = data.CONTENT.ui.fr.seo[p.page];
-  const url = SITE + p.url;
+function seoBlock(p, data, lang) {
+  const seo = data.CONTENT.ui[lang].seo[p.page];
+  const url = SITE + DIR[lang] + p.url;
+  const alternates = LANGS.map((l) => `<link rel="alternate" hreflang="${l}" href="${SITE}${DIR[l]}${p.url}">`).join("\n");
   return `<!-- SEO:BEGIN — tools/build.mjs が自動生成。直接編集しないでください（文言は js/data/content.js の seo） -->
 <title>${esc(seo.title)}</title>
 <meta name="description" content="${esc(seo.description)}">
 <link rel="canonical" href="${url}">
+${alternates}
+<link rel="alternate" hreflang="x-default" href="${SITE}${p.url}">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Jean-Michel Kim">
 <meta property="og:title" content="${esc(seo.title)}">
 <meta property="og:description" content="${esc(seo.description)}">
 <meta property="og:url" content="${url}">
 <meta property="og:image" content="${SITE}images/hero.jpg">
-<meta property="og:locale" content="fr_FR">
-<meta property="og:locale:alternate" content="ja_JP">
-<meta property="og:locale:alternate" content="en_GB">
+<meta property="og:locale" content="${OG_LOCALE[lang]}">
+${LANGS.filter((l) => l !== lang).map((l) => `<meta property="og:locale:alternate" content="${OG_LOCALE[l]}">`).join("\n")}
 <meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json">
-${jsonLd(p.page, data)}
+${jsonLd(p.page, data, lang)}
 </script>
 <!-- SEO:END -->`;
 }
 
 /* ---------- main ---------- */
-const today = new Date().toISOString().slice(0, 10);
-for (const p of PAGES) {
-  let html = read(p.file);
-  const { els, data } = runPage(p.page, html);
-  html = html.replace(/<!-- SEO:BEGIN[\s\S]*?<!-- SEO:END -->/, () => seoBlock(p, data));
+function buildPage(p, html, lang) {
+  const { els, data } = runPage(p.page, html, lang, p.file);
+  html = html.replace(/<!-- SEO:BEGIN[\s\S]*?<!-- SEO:END -->/, () => seoBlock(p, data, lang));
   html = inject(html, els);
-  html = fillI18n(html, data.get);
-  write(p.file, html);
-  console.log("built", p.file);
+  return fillI18n(html, data.get);
 }
 
+/* ルートのフランス語ページから、別言語フォルダ用のHTMLを作る */
+function toLangFolder(html, lang) {
+  return html
+    .replace(/<html lang="[a-z]+" data-site-lang="[a-z]+">/, `<html lang="${lang}" data-site-lang="${lang}">`)
+    .replace(/\b(href|src)="(css|js|images)\//g, '$1="../$2/');
+}
+
+for (const l of ["ja", "en"]) fs.mkdirSync(path.join(ROOT, l), { recursive: true });
+
+for (const p of PAGES) {
+  const fr = buildPage(p, read(p.file), "fr");
+  write(p.file, fr);
+  for (const l of ["ja", "en"]) write(DIR[l] + p.file, buildPage(p, toLangFolder(fr, l), l));
+  console.log("built", p.file, "(fr, ja, en)");
+}
+
+/* lastmod は付けない（毎日のビルドで不要な差分を出さないため） */
 const sitemap = `<?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-${PAGES.map((p) => `  <url><loc>${SITE}${p.url}</loc><lastmod>${today}</lastmod></url>`).join("\n")}
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+${PAGES.flatMap((p) => LANGS.map((lang) => `  <url>
+    <loc>${SITE}${DIR[lang]}${p.url}</loc>
+${LANGS.map((l) => `    <xhtml:link rel="alternate" hreflang="${l}" href="${SITE}${DIR[l]}${p.url}"/>`).join("\n")}
+    <xhtml:link rel="alternate" hreflang="x-default" href="${SITE}${p.url}"/>
+  </url>`)).join("\n")}
 </urlset>
 `;
 write("sitemap.xml", sitemap);

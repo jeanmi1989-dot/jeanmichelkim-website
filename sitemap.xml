@@ -1,11 +1,171 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://jeanmichelkim.com/</loc><lastmod>2026-12-17</lastmod></url>
-  <url><loc>https://jeanmichelkim.com/biography.html</loc><lastmod>2026-12-17</lastmod></url>
-  <url><loc>https://jeanmichelkim.com/schedule.html</loc><lastmod>2026-12-17</lastmod></url>
-  <url><loc>https://jeanmichelkim.com/beethoven.html</loc><lastmod>2026-12-17</lastmod></url>
-  <url><loc>https://jeanmichelkim.com/press.html</loc><lastmod>2026-12-17</lastmod></url>
-  <url><loc>https://jeanmichelkim.com/discography.html</loc><lastmod>2026-12-17</lastmod></url>
-  <url><loc>https://jeanmichelkim.com/gallery.html</loc><lastmod>2026-12-17</lastmod></url>
-  <url><loc>https://jeanmichelkim.com/contact.html</loc><lastmod>2026-12-17</lastmod></url>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+  <url>
+    <loc>https://jeanmichelkim.com/</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://jeanmichelkim.com/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://jeanmichelkim.com/ja/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://jeanmichelkim.com/en/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://jeanmichelkim.com/"/>
+  </url>
+  <url>
+    <loc>https://jeanmichelkim.com/ja/</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://jeanmichelkim.com/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://jeanmichelkim.com/ja/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://jeanmichelkim.com/en/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://jeanmichelkim.com/"/>
+  </url>
+  <url>
+    <loc>https://jeanmichelkim.com/en/</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://jeanmichelkim.com/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://jeanmichelkim.com/ja/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://jeanmichelkim.com/en/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://jeanmichelkim.com/"/>
+  </url>
+  <url>
+    <loc>https://jeanmichelkim.com/biography.html</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://jeanmichelkim.com/biography.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://jeanmichelkim.com/ja/biography.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://jeanmichelkim.com/en/biography.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://jeanmichelkim.com/biography.html"/>
+  </url>
+  <url>
+    <loc>https://jeanmichelkim.com/ja/biography.html</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://jeanmichelkim.com/biography.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://jeanmichelkim.com/ja/biography.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://jeanmichelkim.com/en/biography.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://jeanmichelkim.com/biography.html"/>
+  </url>
+  <url>
+    <loc>https://jeanmichelkim.com/en/biography.html</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://jeanmichelkim.com/biography.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://jeanmichelkim.com/ja/biography.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://jeanmichelkim.com/en/biography.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://jeanmichelkim.com/biography.html"/>
+  </url>
+  <url>
+    <loc>https://jeanmichelkim.com/schedule.html</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://jeanmichelkim.com/schedule.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://jeanmichelkim.com/ja/schedule.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://jeanmichelkim.com/en/schedule.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://jeanmichelkim.com/schedule.html"/>
+  </url>
+  <url>
+    <loc>https://jeanmichelkim.com/ja/schedule.html</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://jeanmichelkim.com/schedule.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://jeanmichelkim.com/ja/schedule.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://jeanmichelkim.com/en/schedule.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://jeanmichelkim.com/schedule.html"/>
+  </url>
+  <url>
+    <loc>https://jeanmichelkim.com/en/schedule.html</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://jeanmichelkim.com/schedule.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://jeanmichelkim.com/ja/schedule.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://jeanmichelkim.com/en/schedule.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://jeanmichelkim.com/schedule.html"/>
+  </url>
+  <url>
+    <loc>https://jeanmichelkim.com/beethoven.html</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://jeanmichelkim.com/beethoven.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://jeanmichelkim.com/ja/beethoven.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://jeanmichelkim.com/en/beethoven.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://jeanmichelkim.com/beethoven.html"/>
+  </url>
+  <url>
+    <loc>https://jeanmichelkim.com/ja/beethoven.html</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://jeanmichelkim.com/beethoven.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://jeanmichelkim.com/ja/beethoven.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://jeanmichelkim.com/en/beethoven.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://jeanmichelkim.com/beethoven.html"/>
+  </url>
+  <url>
+    <loc>https://jeanmichelkim.com/en/beethoven.html</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://jeanmichelkim.com/beethoven.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://jeanmichelkim.com/ja/beethoven.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://jeanmichelkim.com/en/beethoven.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://jeanmichelkim.com/beethoven.html"/>
+  </url>
+  <url>
+    <loc>https://jeanmichelkim.com/press.html</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://jeanmichelkim.com/press.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://jeanmichelkim.com/ja/press.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://jeanmichelkim.com/en/press.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://jeanmichelkim.com/press.html"/>
+  </url>
+  <url>
+    <loc>https://jeanmichelkim.com/ja/press.html</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://jeanmichelkim.com/press.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://jeanmichelkim.com/ja/press.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://jeanmichelkim.com/en/press.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://jeanmichelkim.com/press.html"/>
+  </url>
+  <url>
+    <loc>https://jeanmichelkim.com/en/press.html</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://jeanmichelkim.com/press.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://jeanmichelkim.com/ja/press.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://jeanmichelkim.com/en/press.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://jeanmichelkim.com/press.html"/>
+  </url>
+  <url>
+    <loc>https://jeanmichelkim.com/discography.html</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://jeanmichelkim.com/discography.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://jeanmichelkim.com/ja/discography.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://jeanmichelkim.com/en/discography.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://jeanmichelkim.com/discography.html"/>
+  </url>
+  <url>
+    <loc>https://jeanmichelkim.com/ja/discography.html</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://jeanmichelkim.com/discography.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://jeanmichelkim.com/ja/discography.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://jeanmichelkim.com/en/discography.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://jeanmichelkim.com/discography.html"/>
+  </url>
+  <url>
+    <loc>https://jeanmichelkim.com/en/discography.html</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://jeanmichelkim.com/discography.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://jeanmichelkim.com/ja/discography.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://jeanmichelkim.com/en/discography.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://jeanmichelkim.com/discography.html"/>
+  </url>
+  <url>
+    <loc>https://jeanmichelkim.com/gallery.html</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://jeanmichelkim.com/gallery.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://jeanmichelkim.com/ja/gallery.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://jeanmichelkim.com/en/gallery.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://jeanmichelkim.com/gallery.html"/>
+  </url>
+  <url>
+    <loc>https://jeanmichelkim.com/ja/gallery.html</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://jeanmichelkim.com/gallery.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://jeanmichelkim.com/ja/gallery.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://jeanmichelkim.com/en/gallery.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://jeanmichelkim.com/gallery.html"/>
+  </url>
+  <url>
+    <loc>https://jeanmichelkim.com/en/gallery.html</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://jeanmichelkim.com/gallery.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://jeanmichelkim.com/ja/gallery.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://jeanmichelkim.com/en/gallery.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://jeanmichelkim.com/gallery.html"/>
+  </url>
+  <url>
+    <loc>https://jeanmichelkim.com/contact.html</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://jeanmichelkim.com/contact.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://jeanmichelkim.com/ja/contact.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://jeanmichelkim.com/en/contact.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://jeanmichelkim.com/contact.html"/>
+  </url>
+  <url>
+    <loc>https://jeanmichelkim.com/ja/contact.html</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://jeanmichelkim.com/contact.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://jeanmichelkim.com/ja/contact.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://jeanmichelkim.com/en/contact.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://jeanmichelkim.com/contact.html"/>
+  </url>
+  <url>
+    <loc>https://jeanmichelkim.com/en/contact.html</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://jeanmichelkim.com/contact.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://jeanmichelkim.com/ja/contact.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://jeanmichelkim.com/en/contact.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://jeanmichelkim.com/contact.html"/>
+  </url>
 </urlset>
