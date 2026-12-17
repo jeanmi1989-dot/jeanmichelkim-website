@@ -12,6 +12,7 @@ function renderPage() {
   if (page === "gallery") renderGalleryPage(lang);
   if (page === "biography") renderBiography(lang);
   if (page === "contact") renderContactInfo(lang);
+  if (page === "beethoven") renderBeethovenPage(lang);
   I18N.apply();
 }
 
@@ -49,5 +50,6 @@ document.addEventListener("DOMContentLoaded", () => {
   setupHeaderScrollState();
   setupLightboxControls();
   initScrollReveal();
+  document.documentElement.classList.remove("i18n-pending");
   window.addEventListener("langchange", renderPage);
 });

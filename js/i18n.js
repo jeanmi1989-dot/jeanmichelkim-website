@@ -10,6 +10,12 @@ const I18N = (() => {
   const LOCALE_MAP = { fr: "fr-FR", ja: "ja-JP", en: "en-GB" };
 
   function detectDefault() {
+    /* ?lang=ja のようにURLで言語を指定できる（共有リンク用） */
+    const param = new URLSearchParams(window.location.search).get("lang");
+    if (param && SUPPORTED.includes(param)) {
+      try { localStorage.setItem(STORAGE_KEY, param); } catch (e) {}
+      return param;
+    }
     const saved = localStorage.getItem(STORAGE_KEY);
     if (saved && SUPPORTED.includes(saved)) return saved;
     const nav = (navigator.language || "en").toLowerCase();
@@ -62,8 +68,15 @@ const I18N = (() => {
       btn.classList.toggle("is-active", btn.dataset.lang === currentLang);
     });
 
+    /* 検索結果用タイトル・説明文（content.js の seo）を表示言語に合わせる */
+    const page = document.body.dataset.page;
+    const seo = page && CONTENT.ui[currentLang].seo && CONTENT.ui[currentLang].seo[page];
     const titleKey = document.body.dataset.titleKey;
-    if (titleKey) {
+    if (seo) {
+      document.title = seo.title;
+      const meta = document.querySelector('meta[name="description"]');
+      if (meta) meta.setAttribute("content", seo.description);
+    } else if (titleKey) {
       document.title = get(titleKey) + " — " + get("site.name");
     }
   }

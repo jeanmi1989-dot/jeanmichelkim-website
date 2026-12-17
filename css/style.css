@@ -487,9 +487,29 @@ section { padding: clamp(4rem, 9vw, 7.5rem) 0; }
 }
 
 /* Reveal-on-scroll */
-.reveal { opacity: 0; transform: translateY(24px); transition: opacity 0.8s var(--ease), transform 0.8s var(--ease); }
+/* JavaScriptが動く場合のみフェードイン（無効時・検索エンジンでは常に表示） */
+.js .reveal { opacity: 0; transform: translateY(24px); transition: opacity 0.8s var(--ease), transform 0.8s var(--ease); }
 .reveal.is-visible { opacity: 1; transform: translateY(0); }
 
 /* Utility */
 .text-center { text-align: center; }
 .mt-lg { margin-top: 3rem; }
+
+/* ---------- 2026-12 additions: concert titles, organizer, press notes, project page ---------- */
+.date-block .year { font-family: var(--font-ui); font-size: 0.72rem; letter-spacing: 0.08em; color: var(--color-ink-faint); }
+.upcoming-meta .upcoming-title { font-family: var(--font-ui); font-size: 0.8rem; font-weight: 500; letter-spacing: 0.06em; text-transform: uppercase; color: var(--color-gold); margin-bottom: 0.3em; line-height: 1.5; }
+.upcoming-meta .upcoming-organizer { color: var(--color-ink-soft); font-size: 0.9rem; margin-top: 0.4em; }
+.upcoming-meta .upcoming-organizer a { text-decoration: underline; }
+.press-quote .press-note { color: var(--color-ink-faint); font-size: 0.8rem; font-style: italic; margin-left: 0.6em; }
+.press-quote .press-title { color: var(--color-ink-soft); font-size: 0.92rem; font-style: italic; margin-top: 0.35em; }
+.announce-link { display: inline-block; margin-top: 0.8rem; font-family: var(--font-ui); font-size: 0.82rem; font-weight: 500; letter-spacing: 0.06em; text-transform: uppercase; text-decoration: underline; color: var(--color-gold); }
+.subsection-title { font-family: var(--font-ui); font-size: 0.78rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--color-ink-faint); margin: 2.4rem 0 1rem; }
+.footer-altname { margin-top: 0.3rem; font-size: 0.9rem; opacity: 0.6; color: #fff; }
+/* 既定（フランス語）以外の言語で表示する場合、差し替え完了まで一瞬だけ隠す（最大1.2秒で必ず表示） */
+.i18n-pending body { opacity: 0; animation: i18n-reveal 0s linear 1.2s forwards; }
+@keyframes i18n-reveal { to { opacity: 1; } }
+.js #schedule-past { display: none; }
+.press-quote .press-kind { font-family: var(--font-ui); font-size: 0.72rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--color-ink-faint); margin-bottom: 0.4em; }
+.press-quote .press-summary { color: var(--color-ink-soft); margin-bottom: 0.5em; }
+#press-list .subsection-title:first-child { margin-top: 0; }
+.disco-card .disco-distinction { font-style: italic; color: var(--color-gold); font-size: 0.92rem; }

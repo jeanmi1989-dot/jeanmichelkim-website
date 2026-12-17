@@ -1,0 +1,7 @@
+# Files not published by GitHub Pages (editing notes and build scripts)
+exclude:
+  - README.md
+  - HIGGSFIELD_GUIDE.md
+  - images/README.md
+  - tools
+  - promo

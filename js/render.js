@@ -14,25 +14,48 @@ function sortedSchedule() {
   return [...SCHEDULE].sort((a, b) => a.date.localeCompare(b.date));
 }
 
+function todayLocal() {
+  const d = new Date();
+  return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+}
+
 function isFuture(dateStr) {
-  const today = new Date().toISOString().slice(0, 10);
-  return dateStr >= today;
+  return dateStr >= todayLocal();
+}
+
+/* 公演の主ボタン：今後の公演のみ。チケットURL優先、無ければ主催者の情報ページ */
+function concertCta(item) {
+  if (!isFuture(item.date)) return null;
+  if (item.ticketUrl) return { href: item.ticketUrl, key: "common.buyTickets" };
+  if (item.infoUrl) return { href: item.infoUrl, key: "common.moreInfoOrganizer" };
+  return null;
 }
 
 function upcomingItemHtml(item, lang) {
-  const ticket = item.ticketUrl
-    ? `<a class="btn btn-small btn-gold" href="${item.ticketUrl}" target="_blank" rel="noopener">${I18N.get("common.buyTickets", lang)}</a>`
+  const cta = concertCta(item);
+  const ticket = cta
+    ? `<a class="btn btn-small btn-gold" href="${cta.href}" target="_blank" rel="noopener">${I18N.get(cta.key, lang)}</a>`
+    : "";
+  const title = item.title ? `<div class="upcoming-title">${item.title[lang]}</div>` : "";
+  const place = item.address
+    ? `${item.address.street}, ${item.address.postalCode} ${item.address.locality}`
+    : item.city[lang];
+  const organizer = item.organizer
+    ? `<div class="upcoming-organizer">${I18N.get("common.organizer", lang)} <a href="${item.organizer.url}" target="_blank" rel="noopener">${item.organizer.name}</a></div>`
     : "";
   return `
     <div class="upcoming-item">
       <div class="date-block">
         <div class="day">${I18N.formatDay(item.date)}</div>
         <div class="month">${I18N.formatMonth(item.date)}</div>
+        <div class="year">${item.date.slice(0, 4)}</div>
       </div>
       <div class="upcoming-meta">
+        ${title}
         <div class="venue">${item.venue[lang]}</div>
-        <div class="city">${item.city[lang]}${item.time ? " · " + item.time : ""}</div>
+        <div class="city">${place}${item.time ? " · " + item.time : ""}</div>
         <div class="program">${item.program[lang]}</div>
+        ${organizer}
       </div>
       ${ticket}
     </div>`;
@@ -51,15 +74,16 @@ function renderFeaturedConcert(lang) {
     return;
   }
   section.style.display = "";
-  document.getElementById("featured-concert-venue").textContent = item.venue[lang];
+  document.getElementById("featured-concert-venue").textContent = item.title ? item.title[lang] : item.venue[lang];
   document.getElementById("featured-concert-date").textContent =
-    `${item.city[lang]} — ${I18N.formatDate(item.date)}${item.time ? " · " + item.time : ""}`;
+    `${item.title ? item.venue[lang] + ", " : ""}${item.city[lang]} — ${I18N.formatDate(item.date)}${item.time ? " · " + item.time : ""}`;
   document.getElementById("featured-concert-program").textContent = item.program[lang];
   const cta = document.getElementById("featured-concert-cta");
-  if (item.ticketUrl) {
-    cta.href = item.ticketUrl;
+  const c = concertCta(item);
+  if (c) {
+    cta.href = c.href;
     cta.style.display = "";
-    cta.textContent = I18N.get("common.buyTickets", lang);
+    cta.textContent = I18N.get(c.key, lang);
   } else {
     cta.style.display = "none";
   }
@@ -83,11 +107,10 @@ function renderHome(lang) {
   }
 
   const pressEl = document.getElementById("home-press");
-  if (pressEl && PRESS[0]) {
-    const p = PRESS[0];
-    pressEl.innerHTML = `
-      <blockquote>&ldquo;${p.quote[lang]}&rdquo;</blockquote>
-      <cite>${p.source}</cite><span class="press-date">${p.date}</span>`;
+  const homeQuote = PRESS.find((x) => x.quote);
+  if (pressEl && homeQuote) {
+    const p = homeQuote;
+    pressEl.innerHTML = pressBodyHtml(p, lang);
   }
 
   const discoEl = document.getElementById("home-disco");
@@ -135,14 +158,34 @@ function renderSchedulePage(lang) {
 }
 
 /* ---------- PRESS PAGE ---------- */
+function escHtml(str) {
+  return String(str).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+}
+
+const PRESS_CATEGORIES = ["review", "award", "distinction", "interview", "preview"];
+
+function pressBodyHtml(p, lang) {
+  const translated = p.originalLang === "ja" && lang !== "ja" && (p.quote || p.summary)
+    ? `<span class="press-note">${I18N.get("common.translatedFromJa", lang)}</span>`
+    : "";
+  const kind = p.kind ? `<div class="press-kind">${I18N.get("press.kinds." + p.kind, lang)}</div>` : "";
+  const quote = p.quote ? `<blockquote>&ldquo;${p.quote[lang]}&rdquo;</blockquote>` : "";
+  const summary = p.summary ? `<p class="press-summary">${escHtml(p.summary[lang])}</p>` : "";
+  const title = p.title ? `<div class="press-title">${escHtml(p.title)}</div>` : "";
+  const date = p.date ? `<span class="press-date">${p.date}</span>` : "";
+  return `
+      ${kind}${quote}${summary}
+      <cite>${escHtml(p.source)}</cite>${date}${translated}
+      ${title}`;
+}
+
 function pressItemHtml(p, lang) {
+  const label = p.linkLabel ? p.linkLabel[lang] : I18N.get("common.readArticle", lang);
   const link = p.url
-    ? `<a class="press-link" href="${p.url}" target="_blank" rel="noopener">${I18N.get("common.readArticle", lang)} &rarr;</a>`
+    ? `<a class="press-link" href="${p.url}" target="_blank" rel="noopener">${label} &rarr;</a>`
     : "";
   return `
-    <div class="press-quote reveal">
-      <blockquote>&ldquo;${p.quote[lang]}&rdquo;</blockquote>
-      <cite>${p.source}</cite><span class="press-date">${p.date}</span>
+    <div class="press-quote reveal">${pressBodyHtml(p, lang)}
       ${link}
     </div>`;
 }
@@ -150,7 +193,12 @@ function pressItemHtml(p, lang) {
 function renderPressPage(lang) {
   const el = document.getElementById("press-list");
   if (el) {
-    el.innerHTML = PRESS.map((p) => pressItemHtml(p, lang)).join("");
+    el.innerHTML = PRESS_CATEGORIES.map((cat) => {
+      const items = PRESS.filter((p) => (p.category || "review") === cat);
+      if (!items.length) return "";
+      return `<h2 class="subsection-title">${I18N.get("press.categories." + cat, lang)}</h2>` +
+        items.map((p) => pressItemHtml(p, lang)).join("");
+    }).join("");
     initScrollReveal();
   }
 }
@@ -159,13 +207,15 @@ function renderPressPage(lang) {
 function discoCardHtml(d, lang) {
   const listen = d.listenUrl ? `<a href="${d.listenUrl}" target="_blank" rel="noopener">${I18N.get("common.listen", lang)}</a>` : "";
   const buy = d.buyUrl ? `<a href="${d.buyUrl}" target="_blank" rel="noopener">${I18N.get("common.buy", lang)}</a>` : "";
+  const label = d.labelUrl ? `<a href="${d.labelUrl}" target="_blank" rel="noopener">${d.label.split(" — ")[0]}</a>` : "";
   return `
     <div class="disco-card reveal">
       <div class="cover">${imgOrFallback(d.cover, d.title[lang])}</div>
       <h3>${d.title[lang]}</h3>
       <p class="meta">${d.label} — ${d.year}</p>
       <p>${d.description[lang]}</p>
-      <div class="links">${listen}${buy}</div>
+      ${d.distinction ? `<p class="disco-distinction">${d.distinction[lang]}</p>` : ""}
+      <div class="links">${listen}${buy}${label}</div>
     </div>`;
 }
 
@@ -205,6 +255,15 @@ function closeLightbox() { document.getElementById("lightbox").classList.remove(
 function navLightbox(delta) {
   lightboxIndex = (lightboxIndex + delta + GALLERY.length) % GALLERY.length;
   openLightbox(lightboxIndex);
+}
+
+/* ---------- BEETHOVEN PROJECT PAGE ---------- */
+function renderBeethovenPage(lang) {
+  const el = document.getElementById("beethoven-concerts");
+  if (el) {
+    const items = sortedSchedule().filter((s) => s.series === "beethoven32");
+    el.innerHTML = items.map((i) => upcomingItemHtml(i, lang)).join("");
+  }
 }
 
 /* ---------- BIOGRAPHY PAGE ---------- */

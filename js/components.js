@@ -70,6 +70,7 @@ function renderFooter() {
     <div class="container footer-inner">
       <div class="footer-col">
         <div class="footer-name" data-i18n="site.name"></div>
+        <div class="footer-altname" lang="ja" data-i18n="site.altName"></div>
         <p style="margin-top:1rem; opacity:0.75;" data-i18n="site.tagline"></p>
       </div>
       <div class="footer-col">
@@ -78,6 +79,7 @@ function renderFooter() {
         <a href="schedule.html" data-i18n="nav.schedule"></a>
         <a href="press.html" data-i18n="nav.press"></a>
         <a href="discography.html" data-i18n="nav.discography"></a>
+        <a href="beethoven.html" data-i18n="pages.beethoven.title"></a>
       </div>
       <div class="footer-col">
         <h4 data-i18n="footer.contactTitle"></h4>

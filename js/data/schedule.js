@@ -13,9 +13,20 @@
      venue      : 会場名（3言語。会場の固有名詞は同じでもOK）
      program    : 演奏プログラム（3言語）
      ticketUrl  : チケット購入ページのURL（無ければ "" のまま）
+                  終了した公演ではボタンは自動的に非表示になります（URLは記録として残せます）
      featured   : 現在は表示ロジックには未使用（将来の拡張用）
      highlight  : true にすると、トップページの一番目立つ場所に
                   大きく専用バナーとして表示されます（1件だけを想定）。
+     ─ 以下は任意項目（無くても動きます） ─
+     title      : 公演タイトル（3言語）
+     series     : "beethoven32" にするとベートーヴェン企画ページにも表示
+     address    : { street, postalCode, locality, country } 会場住所
+     organizer  : { name, url } 主催者
+     infoUrl    : 主催者の公演情報ページ（チケットURLが無い場合にボタン表示）
+     works      : [{ composer, title }] 演奏曲目（検索エンジン向け構造化データに使用）
+
+   ★ 変更後は「node tools/build.mjs」を実行してください（検索エンジン向けの
+     静的HTML・sitemap.xml を更新します）。README の「検索エンジン対応」参照。
    ============================================================ */
 
 const SCHEDULE = [
@@ -89,21 +100,36 @@ const SCHEDULE = [
       en: "J. S. Bach: Fantasia in C minor, BWV 906 · Beethoven: Piano Sonata No. 17 “The Tempest,” Op. 31 No. 2 · Chopin: Polonaise-Fantaisie, Op. 61 · Ravel: Gaspard de la nuit · Rachmaninoff: Variations on a Theme of Corelli, Op. 42"
     },
     ticketUrl: "https://www.helloasso.com/associations/kyomei/evenements/recital-de-piano-jean-michel-kim-1",
-    featured: true,
-    highlight: true
+    featured: true
   },
   {
-    date: "2027-01-01",
-    time: "",
-    city: { fr: "Loches", ja: "ロシュ", en: "Loches" },
-    venue: { fr: "Auditorium Régis Pasquier / Cordacor", ja: "Auditorium Régis Pasquier / Cordacor", en: "Auditorium Régis Pasquier / Cordacor" },
-    program: {
-      fr: "Cycle de trois ans (à partir de janvier 2027) consacré à l'intégrale des 32 sonates pour piano de Beethoven, à raison de deux à trois récitals par an. Dates et programmes détaillés à venir.",
-      ja: "2027年1月より3年間にわたるベートーヴェン：ピアノ・ソナタ全32曲演奏会シリーズ（年2〜3公演）。各公演の日程と曲目は後日発表。",
-      en: "A three-year cycle (from January 2027) devoted to Beethoven's complete 32 piano sonatas, with two to three recitals each year. Detailed dates and programs to be announced."
+    date: "2027-01-23",
+    time: "18:00",
+    series: "beethoven32",
+    title: {
+      fr: "Beethoven — Intégrale des 32 sonates pour piano · Récital 1 : « L'Orage et la Consolation »",
+      ja: "ベートーヴェン ピアノ・ソナタ全32曲演奏会 第1回「L'Orage et la Consolation」",
+      en: "Beethoven — Complete Piano Sonatas · Recital 1: “L'Orage et la Consolation”"
     },
+    city: { fr: "Loches", ja: "ロシュ（フランス）", en: "Loches" },
+    venue: { fr: "Auditorium Régis Pasquier", ja: "Auditorium Régis Pasquier", en: "Auditorium Régis Pasquier" },
+    address: { street: "5 rue de Maussabré", postalCode: "37600", locality: "Loches", country: "FR" },
+    organizer: { name: "Cordacor", url: "https://cordacor.com/" },
+    program: {
+      fr: "Beethoven : Sonate n° 1 en fa mineur, op. 2 n° 1 · Sonate n° 17 en ré mineur, op. 31 n° 2 « La Tempête » · Sonate n° 10 en sol majeur, op. 14 n° 2 · Sonate n° 31 en la bémol majeur, op. 110. Premier récital d'une série de huit débutant en 2027.",
+      ja: "ベートーヴェン：ピアノ・ソナタ第1番 ヘ短調 Op.2-1／第17番 ニ短調 Op.31-2《テンペスト》／第10番 ト長調 Op.14-2／第31番 変イ長調 Op.110。2027年に開始する全8回シリーズの第1回。",
+      en: "Beethoven: Sonata No. 1 in F minor, Op. 2 No. 1 · Sonata No. 17 in D minor, Op. 31 No. 2 “The Tempest” · Sonata No. 10 in G major, Op. 14 No. 2 · Sonata No. 31 in A-flat major, Op. 110. First recital of an eight-concert series beginning in 2027."
+    },
+    works: [
+      { composer: "Ludwig van Beethoven", title: "Sonate pour piano n° 1 en fa mineur, op. 2 n° 1" },
+      { composer: "Ludwig van Beethoven", title: "Sonate pour piano n° 17 en ré mineur, op. 31 n° 2 « La Tempête »" },
+      { composer: "Ludwig van Beethoven", title: "Sonate pour piano n° 10 en sol majeur, op. 14 n° 2" },
+      { composer: "Ludwig van Beethoven", title: "Sonate pour piano n° 31 en la bémol majeur, op. 110" }
+    ],
     ticketUrl: "",
-    featured: false
+    infoUrl: "https://cordacor.com/concerts#beethoven-recital-1",
+    featured: true,
+    highlight: true
   },
 
   /* ---------------- 過去の公演 ---------------- */
