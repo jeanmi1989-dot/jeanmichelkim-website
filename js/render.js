@@ -163,10 +163,10 @@ function escHtml(str) {
   return String(str).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
 }
 
-const PRESS_CATEGORIES = ["review", "award", "distinction", "interview", "preview"];
+const PRESS_CATEGORIES = ["review", "award", "distinction", "interview", "television", "preview"];
 
 function pressBodyHtml(p, lang) {
-  const translated = p.originalLang === "ja" && lang !== "ja" && (p.quote || p.summary)
+  const translated = p.originalLang === "ja" && lang !== "ja" && p.quote
     ? `<span class="press-note">${I18N.get("common.translatedFromJa", lang)}</span>`
     : "";
   const kind = p.kind ? `<div class="press-kind">${I18N.get("press.kinds." + p.kind, lang)}</div>` : "";

@@ -12,6 +12,7 @@
                 "award"       … 受賞報道
                 "distinction" … 録音作品の評価（特選盤など）
                 "interview"   … インタビュー
+                "television"  … テレビ出演（番組の映像・画像は権利確認まで掲載しない）
                 "preview"     … 公演紹介
      kind     : review の内訳 "concert"（演奏会評）/ "recording"（録音評）
      quote    : 短い引用（3言語）。原文に忠実に。原文未確認なら付けない
@@ -119,6 +120,38 @@ const PRESS = [
     originalLang: "ja",
     date: "28.12.2023",
     url: "https://mikiki.tokyo.jp/articles/-/36174"
+  },
+
+  /* ---------- テレビ出演 ---------- */
+  /* 出演の事実はご本人の申告による。番組公式ページに出演者名の記載は無いため、
+     リンクは「番組公式ページ」として示す */
+  {
+    category: "television",
+    summary: {
+      fr: "Participation à l'épisode de « Jōnetsu Tairiku », série documentaire de MBS (réseau TBS), consacré au pianiste Nobuyuki Tsujii.",
+      ja: "MBS・TBS系列のドキュメンタリー番組『情熱大陸』（辻井伸行の回）に出演。",
+      en: "Appearance in the episode of “Jōnetsu Tairiku”, the MBS (TBS network) documentary series, devoted to pianist Nobuyuki Tsujii."
+    },
+    source: "MBS / TBS系列",
+    title: "情熱大陸　辻井伸行",
+    originalLang: "ja",
+    date: "19.07.2026",
+    url: "https://www.mbs.jp/jounetsu/2026/07_19.shtml",
+    linkLabel: { fr: "Page officielle de l'émission", ja: "番組公式ページ", en: "Official programme page" }
+  },
+  {
+    category: "television",
+    summary: {
+      fr: "Participation à ce programme musical de BS Fuji consacré au pianiste Nobuyuki Tsujii à Paris (première diffusion le 17 décembre 2017).",
+      ja: "ピアニスト辻井伸行のパリ公演とショパンゆかりの地を訪ねるBSフジの音楽特番に出演（初回放送：2017年12月17日）。",
+      en: "Appearance in this BS Fuji music special following pianist Nobuyuki Tsujii in Paris (first broadcast 17 December 2017)."
+    },
+    source: "BSフジ / BS Fuji",
+    title: "辻井伸行×パリ ～ショパンが舞い降りた夜～",
+    originalLang: "ja",
+    date: "17.12.2017",
+    url: "https://www.bsfuji.tv/tsujii/bn/07.html",
+    linkLabel: { fr: "Page officielle de l'émission", ja: "番組公式ページ", en: "Official programme page" }
   },
 
   /* ---------- 公演紹介 ---------- */

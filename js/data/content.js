@@ -29,7 +29,7 @@ const CONTENT = {
         managementLabel: "Management / Booking"
       },
       press: {
-        categories: { review: "Critiques", award: "Prix — dans la presse", distinction: "Distinctions discographiques", interview: "Entretiens", preview: "Présentations de concerts" },
+        categories: { review: "Critiques", award: "Prix — dans la presse", distinction: "Distinctions discographiques", interview: "Entretiens", television: "Télévision", preview: "Présentations de concerts" },
         kinds: { concert: "Critique de concert", recording: "Critique de disque" }
       },
       footer: {
@@ -104,7 +104,7 @@ const CONTENT = {
         managementLabel: "マネジメント / ブッキング"
       },
       press: {
-        categories: { review: "批評（演奏会評・録音評）", award: "受賞報道", distinction: "録音作品の評価", interview: "インタビュー", preview: "公演紹介" },
+        categories: { review: "批評（演奏会評・録音評）", award: "受賞報道", distinction: "録音作品の評価", interview: "インタビュー", television: "テレビ出演", preview: "公演紹介" },
         kinds: { concert: "演奏会評", recording: "録音評" }
       },
       footer: {
@@ -179,7 +179,7 @@ const CONTENT = {
         managementLabel: "Management / Booking"
       },
       press: {
-        categories: { review: "Reviews", award: "Award coverage", distinction: "Recording distinctions", interview: "Interviews", preview: "Concert previews" },
+        categories: { review: "Reviews", award: "Award coverage", distinction: "Recording distinctions", interview: "Interviews", television: "Television", preview: "Concert previews" },
         kinds: { concert: "Concert review", recording: "Recording review" }
       },
       footer: {
