@@ -163,7 +163,7 @@ function escHtml(str) {
   return String(str).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
 }
 
-const PRESS_CATEGORIES = ["review", "award", "distinction", "interview", "television", "preview"];
+const PRESS_CATEGORIES = ["review", "award", "distinction", "interview", "preview", "television"];
 
 function pressBodyHtml(p, lang) {
   const translated = p.originalLang === "ja" && lang !== "ja" && p.quote
@@ -173,11 +173,12 @@ function pressBodyHtml(p, lang) {
   const quote = p.quote ? `<blockquote>&ldquo;${p.quote[lang]}&rdquo;</blockquote>` : "";
   const summary = p.summary ? `<p class="press-summary">${escHtml(p.summary[lang])}</p>` : "";
   const title = p.title ? `<div class="press-title">${escHtml(p.title)}</div>` : "";
+  const details = p.details ? `<div class="press-details">${escHtml(p.details[lang])}</div>` : "";
   const date = p.date ? `<span class="press-date">${p.date}</span>` : "";
   return `
       ${kind}${quote}${summary}
       <cite>${escHtml(p.source)}</cite>${date}${translated}
-      ${title}`;
+      ${title}${details}`;
 }
 
 function pressItemHtml(p, lang) {
@@ -186,7 +187,7 @@ function pressItemHtml(p, lang) {
     ? `<a class="press-link" href="${p.url}" target="_blank" rel="noopener">${label} &rarr;</a>`
     : "";
   return `
-    <div class="press-quote reveal">${pressBodyHtml(p, lang)}
+    <div class="press-quote press-${p.category || "review"} reveal">${pressBodyHtml(p, lang)}
       ${link}
     </div>`;
 }

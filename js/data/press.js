@@ -20,6 +20,7 @@
      source   : 掲載媒体名・筆者名
      title    : 記事タイトル（原文のまま。不明なら "" ）
      date     : 掲載日・掲載号（表示用文字列）
+     details  : 掲載号・ページ・対象公演などの書誌情報（3言語、任意）
      url      : 記事・資料へのリンク（無ければ "" ）
      originalLang : 原文の言語（"fr" / "ja" / "en"）。日本語原文を
                     他言語で表示するときは「日本語からの翻訳」と自動表示
@@ -63,6 +64,11 @@ const PRESS = [
     },
     source: "Haruhi Hata — 月刊『ショパン』/ Chopin Magazine",
     title: "",
+    details: {
+      fr: "Numéro d'avril 2024, p. 45 — récital du 25 février 2024, Toppan Hall (Tokyo)",
+      ja: "2024年4月号 45ページ — 2024年2月25日 トッパンホール公演",
+      en: "April 2024 issue, p. 45 — recital of 25 February 2024, Toppan Hall, Tokyo"
+    },
     originalLang: "ja",
     date: "04.2024",
     url: ""
@@ -111,6 +117,24 @@ const PRESS = [
   {
     category: "interview",
     summary: {
+      fr: "Entretien sur l'accompagnement de la mélodie, ses origines musicales et l'enregistrement de l'album Ivresse de l'aube.",
+      ja: "歌曲伴奏への思い、音楽的な原点、CD『夜明けの恍惚』（Ivresse de l'aube）の制作について語ったインタビュー。",
+      en: "Interview on song accompaniment, his musical origins and the making of the album Ivresse de l'aube."
+    },
+    source: "上田弘子 — 音楽の友 / Ongaku no Tomo",
+    title: "歌曲伴奏が天職、本当に至福の時です",
+    details: {
+      fr: "Numéro de janvier 2024, p. 123 — propos recueillis par Hiroko Ueda",
+      ja: "2024年1月号 123ページ — 取材・文：上田弘子",
+      en: "January 2024 issue, p. 123 — interview and text by Hiroko Ueda"
+    },
+    originalLang: "ja",
+    date: "01.2024",
+    url: ""
+  },
+  {
+    category: "interview",
+    summary: {
       fr: "Entretien autour de l'album Ivresse de l'aube (Brenda Poupard, Jean-Michel Kim ; Klarthe).",
       ja: "アルバム『夜明けの恍惚』（Ivresse de l'aube／ブレンダ・プパール、ジャン・ミッシェル キム／Klarthe）についてのインタビュー。",
       en: "Interview about the album Ivresse de l'aube (Brenda Poupard, Jean-Michel Kim; Klarthe)."
@@ -120,38 +144,6 @@ const PRESS = [
     originalLang: "ja",
     date: "28.12.2023",
     url: "https://mikiki.tokyo.jp/articles/-/36174"
-  },
-
-  /* ---------- テレビ出演 ---------- */
-  /* 出演の事実はご本人の申告による。番組公式ページに出演者名の記載は無いため、
-     リンクは「番組公式ページ」として示す */
-  {
-    category: "television",
-    summary: {
-      fr: "Participation à l'épisode de « Jōnetsu Tairiku », série documentaire de MBS (réseau TBS), consacré au pianiste Nobuyuki Tsujii.",
-      ja: "MBS・TBS系列のドキュメンタリー番組『情熱大陸』（辻井伸行の回）に出演。",
-      en: "Appearance in the episode of “Jōnetsu Tairiku”, the MBS (TBS network) documentary series, devoted to pianist Nobuyuki Tsujii."
-    },
-    source: "MBS / TBS系列",
-    title: "情熱大陸　辻井伸行",
-    originalLang: "ja",
-    date: "19.07.2026",
-    url: "https://www.mbs.jp/jounetsu/2026/07_19.shtml",
-    linkLabel: { fr: "Page officielle de l'émission", ja: "番組公式ページ", en: "Official programme page" }
-  },
-  {
-    category: "television",
-    summary: {
-      fr: "Participation à ce programme musical de BS Fuji consacré au pianiste Nobuyuki Tsujii à Paris (première diffusion le 17 décembre 2017).",
-      ja: "ピアニスト辻井伸行のパリ公演とショパンゆかりの地を訪ねるBSフジの音楽特番に出演（初回放送：2017年12月17日）。",
-      en: "Appearance in this BS Fuji music special following pianist Nobuyuki Tsujii in Paris (first broadcast 17 December 2017)."
-    },
-    source: "BSフジ / BS Fuji",
-    title: "辻井伸行×パリ ～ショパンが舞い降りた夜～",
-    originalLang: "ja",
-    date: "17.12.2017",
-    url: "https://www.bsfuji.tv/tsujii/bn/07.html",
-    linkLabel: { fr: "Page officielle de l'émission", ja: "番組公式ページ", en: "Official programme page" }
   },
 
   /* ---------- 公演紹介 ---------- */
@@ -188,5 +180,37 @@ const PRESS = [
     originalLang: "ja",
     date: "04.2020",
     url: "https://ebravo.jp/archives/62900"
+  },
+
+  /* ---------- テレビ出演（ページ最下部に控えめに表示） ---------- */
+  /* 出演の事実はご本人の申告による。番組公式ページに出演者名の記載は無いため、
+     リンクは「番組公式ページ」として示す。番組の映像・画像は掲載しない */
+  {
+    category: "television",
+    summary: {
+      fr: "Participation à l'épisode consacré au pianiste Nobuyuki Tsujii.",
+      ja: "ピアニスト辻井伸行の特集回に出演。",
+      en: "Appearance in the episode devoted to pianist Nobuyuki Tsujii."
+    },
+    source: "MBS / TBS系列",
+    title: "情熱大陸",
+    originalLang: "ja",
+    date: "19.07.2026",
+    url: "https://www.mbs.jp/jounetsu/2026/07_19.shtml",
+    linkLabel: { fr: "Page officielle de l'émission", ja: "番組公式ページ", en: "Official programme page" }
+  },
+  {
+    category: "television",
+    summary: {
+      fr: "Participation à ce programme musical consacré au pianiste Nobuyuki Tsujii, autour de son concert à Paris (première diffusion).",
+      ja: "ピアニスト辻井伸行のパリ公演に密着した音楽特番に出演（初回放送）。",
+      en: "Appearance in this music special devoted to pianist Nobuyuki Tsujii and his Paris concert (first broadcast)."
+    },
+    source: "BSフジ / BS Fuji",
+    title: "辻井伸行×パリ ～ショパンが舞い降りた夜～",
+    originalLang: "ja",
+    date: "17.12.2017",
+    url: "https://www.bsfuji.tv/tsujii/bn/07.html",
+    linkLabel: { fr: "Page officielle de l'émission", ja: "番組公式ページ", en: "Official programme page" }
   }
 ];
