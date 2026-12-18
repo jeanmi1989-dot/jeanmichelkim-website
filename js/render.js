@@ -177,7 +177,7 @@ function pressBodyHtml(p, lang) {
   const date = p.date ? `<span class="press-date">${p.date}</span>` : "";
   return `
       ${kind}${quote}${summary}
-      <cite>${escHtml(p.source)}</cite>${date}${translated}
+      <cite>${escHtml(typeof p.source === "string" ? p.source : p.source[lang])}</cite>${date}${translated}
       ${title}${details}`;
 }
 

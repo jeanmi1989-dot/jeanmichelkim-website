@@ -17,7 +17,9 @@
      kind     : review の内訳 "concert"（演奏会評）/ "recording"（録音評）
      quote    : 短い引用（3言語）。原文に忠実に。原文未確認なら付けない
      summary  : 引用の代わりに事実を短く書く場合（3言語、任意）
-     source   : 掲載媒体名・筆者名
+     source   : 掲載媒体名・筆者名。言語で表記を変える場合は { fr, ja, en }
+                （日本人の筆者名：日本語版は漢字、仏英版はローマ字。
+                  ローマ字が未確認の方は漢字のまま）
      title    : 記事タイトル（原文のまま。不明なら "" ）
      date     : 掲載日・掲載号（表示用文字列）
      details  : 掲載号・ページ・対象公演などの書誌情報（3言語、任意）
@@ -49,8 +51,13 @@ const PRESS = [
       ja: "多彩な表現力を持ち、何より音楽への真摯なアプローチのキムゆえに、心洗われる時間だった。",
       en: "Through the richness of his expressive palette and, above all, the sincerity of his approach to music, Kim gave us an experience that left the spirit renewed."
     },
-    source: "Hiroko Ueda — 月刊『ショパン』/ Chopin Magazine",
-    title: "",
+    source: { fr: "Hiroko Ueda — Chopin Magazine", ja: "上田弘子 — 月刊『ショパン』", en: "Hiroko Ueda — Chopin Magazine" },
+    title: "ジャン＝ミッシェル・キム ピアノ・リサイタル　ピアノ音楽の最高峰《ハンマークラヴィーア》を弾く",
+    details: {
+      fr: "Numéro d'octobre 2025, p. 59 — récital du 26 juillet 2025, Toppan Hall (Tokyo)",
+      ja: "2025年10月号 59ページ — 2025年7月26日 トッパンホール（東京）公演",
+      en: "October 2025 issue, p. 59 — recital of 26 July 2025, Toppan Hall, Tokyo"
+    },
     originalLang: "ja",
     date: "10.2025",
     url: ""
@@ -62,11 +69,11 @@ const PRESS = [
       ja: "この稀有の作品を、論理的で常に真摯な態度に終始し、……おおらかな大器の相を感じさせる演奏であった。",
       en: "In this extraordinary work, his consistently logical and sincere approach […] revealed the broad, generous bearing of an artist of great promise."
     },
-    source: "Haruhi Hata — 月刊『ショパン』/ Chopin Magazine",
-    title: "",
+    source: { fr: "Haruhi Hata — Chopin Magazine", ja: "秦はるひ — 月刊『ショパン』", en: "Haruhi Hata — Chopin Magazine" },
+    title: "おおらかな大器の相　ジャンミッシェル・キム ピアノリサイタル",
     details: {
       fr: "Numéro d'avril 2024, p. 45 — récital du 25 février 2024, Toppan Hall (Tokyo)",
-      ja: "2024年4月号 45ページ — 2024年2月25日 トッパンホール公演",
+      ja: "2024年4月号 45ページ — 2024年2月25日 トッパンホール（東京）公演",
       en: "April 2024 issue, p. 45 — recital of 25 February 2024, Toppan Hall, Tokyo"
     },
     originalLang: "ja",
@@ -80,7 +87,7 @@ const PRESS = [
       ja: "これは驚がくの一枚。",
       en: "An astonishing recording."
     },
-    source: "Tokihiko Umetsu — 毎日新聞 / The Mainichi Shimbun",
+    source: { fr: "Tokihiko Umetsu — The Mainichi Shimbun", ja: "梅津時比古 — 毎日新聞", en: "Tokihiko Umetsu — The Mainichi Shimbun" },
     title: "",
     originalLang: "ja",
     date: "18.01.2024",
@@ -105,7 +112,7 @@ const PRESS = [
       ja: "對馬佳祐との『東京オペラシティ・リサイタル・ライヴ』（オクタヴィア・レコード）が、レコード芸術誌の準特選盤に選出。",
       en: "“Tokyo Opera City Recital Live” (Keisuke Tsushima, violin / Jean-Michel Kim, piano; Octavia Records) was selected as a “Jun-tokusen-ban” (recommended recording) by Record Geijutsu magazine."
     },
-    source: "レコード芸術 / Record Geijutsu",
+    source: { fr: "Record Geijutsu", ja: "レコード芸術", en: "Record Geijutsu" },
     title: "",
     originalLang: "ja",
     date: "",
@@ -121,7 +128,7 @@ const PRESS = [
       ja: "歌曲伴奏への思い、音楽的な原点、CD『夜明けの恍惚』（Ivresse de l'aube）の制作について語ったインタビュー。",
       en: "Interview on song accompaniment, his musical origins and the making of the album Ivresse de l'aube."
     },
-    source: "上田弘子 — 音楽の友 / Ongaku no Tomo",
+    source: { fr: "Hiroko Ueda — Ongaku no Tomo", ja: "上田弘子 — 音楽の友", en: "Hiroko Ueda — Ongaku no Tomo" },
     title: "歌曲伴奏が天職、本当に至福の時です",
     details: {
       fr: "Numéro de janvier 2024, p. 123 — propos recueillis par Hiroko Ueda",
@@ -139,7 +146,7 @@ const PRESS = [
       ja: "アルバム『夜明けの恍惚』（Ivresse de l'aube／ブレンダ・プパール、ジャン・ミッシェル キム／Klarthe）についてのインタビュー。",
       en: "Interview about the album Ivresse de l'aube (Brenda Poupard, Jean-Michel Kim; Klarthe)."
     },
-    source: "東端哲也 — Tower Records Mikiki (intoxicate)",
+    source: { fr: "東端哲也 — Tower Records Mikiki (intoxicate)", ja: "東端哲也 — タワーレコード Mikiki（intoxicate）", en: "東端哲也 — Tower Records Mikiki (intoxicate)" },
     title: "ジャン＝ミッシェル・キム（Jean-Michel Kim）が奮闘した新たな<ジャポニスム>の形　フランス化した日本歌曲のアルバムを語る",
     originalLang: "ja",
     date: "28.12.2023",
@@ -154,7 +161,7 @@ const PRESS = [
       ja: "ジャンミッシェル・キムの奏でるピアノは、時空間から音楽美を彫刻してみせるかのように詩的で立体的、内省的かつ情熱的である。",
       en: "Jean-Michel Kim's piano playing, as if sculpting musical beauty out of time and space, is poetic and three-dimensional, introspective and passionate."
     },
-    source: "飯田有抄 — ぶらあぼ / Bravo",
+    source: { fr: "飯田有抄 — Bravo", ja: "飯田有抄 — ぶらあぼ", en: "飯田有抄 — Bravo" },
     title: "自身のピアニズムを名曲プロに乗せて",
     originalLang: "ja",
     date: "02.2024",
@@ -167,7 +174,7 @@ const PRESS = [
       ja: "キムの陰影と光彩のコントラスト豊かなピアニズムを堪能できるだろう。",
       en: "Audiences can savour Kim's pianism, rich in contrasts of shadow and light."
     },
-    source: "飯田有抄 — ぶらあぼ / Bravo",
+    source: { fr: "飯田有抄 — Bravo", ja: "飯田有抄 — ぶらあぼ", en: "飯田有抄 — Bravo" },
     title: "日仏の舞台で活躍するピアニスト、ジャンミッシェル・キムが5つの傑作で描く光と影",
     originalLang: "ja",
     date: "10.2026",
@@ -175,7 +182,7 @@ const PRESS = [
   },
   {
     category: "preview",
-    source: "長井進之介 — ぶらあぼ / Bravo",
+    source: { fr: "長井進之介 — Bravo", ja: "長井進之介 — ぶらあぼ", en: "長井進之介 — Bravo" },
     title: "ジャンミッシェル・キム 2020年春 ピアノリサイタル — フランスで育んだ音楽性を広がりのある選曲で披露",
     originalLang: "ja",
     date: "04.2020",
@@ -183,8 +190,9 @@ const PRESS = [
   },
 
   /* ---------- テレビ出演（ページ最下部に控えめに表示） ---------- */
-  /* 出演の事実はご本人の申告による。番組公式ページに出演者名の記載は無いため、
-     リンクは「番組公式ページ」として示す。番組の映像・画像は掲載しない */
+  /* 出演はご本人の証言と第三者による番組内容の記録で確認済み（2026年12月）。
+     番組公式ページに出演者名の記載は無いため、リンクは「番組公式ページ」として示す。
+     番組の映像・画像は掲載しない */
   {
     category: "television",
     summary: {
@@ -192,8 +200,9 @@ const PRESS = [
       ja: "ピアニスト辻井伸行の特集回に出演。",
       en: "Appearance in the episode devoted to pianist Nobuyuki Tsujii."
     },
-    source: "MBS / TBS系列",
+    source: { fr: "MBS / TBS network", ja: "MBS・TBS系列", en: "MBS / TBS network" },
     title: "情熱大陸",
+    details: { fr: "Épisode n° 1413", ja: "第1413回", en: "Episode 1413" },
     originalLang: "ja",
     date: "19.07.2026",
     url: "https://www.mbs.jp/jounetsu/2026/07_19.shtml",
@@ -206,7 +215,7 @@ const PRESS = [
       ja: "ピアニスト辻井伸行のパリ公演に密着した音楽特番に出演（初回放送）。",
       en: "Appearance in this music special devoted to pianist Nobuyuki Tsujii and his Paris concert (first broadcast)."
     },
-    source: "BSフジ / BS Fuji",
+    source: { fr: "BS Fuji", ja: "BSフジ", en: "BS Fuji" },
     title: "辻井伸行×パリ ～ショパンが舞い降りた夜～",
     originalLang: "ja",
     date: "17.12.2017",
